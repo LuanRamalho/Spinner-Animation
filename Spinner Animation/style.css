@@ -1,0 +1,144 @@
+* {
+border: 0;
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+:root {
+--hue: 223;
+--gray50: hsl(var(--hue) 10% 95%);
+--gray950: hsl(var(--hue) 10% 5%);
+--bg: light-dark(var(--gray50), var(--gray950));
+--fg: light-dark(var(--gray950), var(--gray50));
+--red: hsl(0 90% 60%);
+--yellow: hsl(45 90% 50%);
+--blue: hsl(210 90% 60%);
+--trans-dur: 0.3s;
+color-scheme: light dark;
+font-size: clamp(1rem, 0.95rem + 0.25vw, 1.25rem);
+}
+body {
+background-color: var(--bg);
+color: var(--fg);
+font: 1em/1.5 sans-serif;
+display: grid;
+place-items: center;
+height: 100vh;
+transition: background-color var(--trans-dur), color var(--trans-dur);
+}
+.penrose {
+width: 16em;
+height: auto;
+}
+.penrose polyline {
+transition: stroke var(--trans-dur);
+}
+.penrose__bar, .penrose__group {
+animation-duration: 3s;
+animation-timing-function: linear;
+animation-iteration-count: infinite;
+}
+.penrose__bar--1 {
+animation-name: bar1;
+}
+.penrose__bar--2 {
+animation-name: bar2;
+}
+.penrose__bar--3 {
+animation-name: bar3;
+}
+.penrose__bar--4 {
+animation-name: bar4;
+}
+.penrose__bar--5 {
+animation-name: bar5;
+}
+.penrose__bar--6 {
+animation-name: bar6;
+}
+.penrose__group {
+animation-timing-function: step-end;
+}
+.penrose__group--1 {
+animation-name: group1;
+}
+.penrose__group--2 {
+animation-name: group2;
+visibility: hidden;
+}
+@keyframes bar1 {
+from, 16.67% {
+transform: translateX(0);
+}
+33.33%, to {
+transform: translateX(331px);
+}
+}
+@keyframes bar2 {
+from {
+transform: translateX(0);
+}
+16.67%, to {
+transform: translateX(259px);
+}
+}
+@keyframes bar3 {
+from, 33.33% {
+transform: translateX(0);
+}
+50%, to {
+transform: translateX(329px);
+}
+}
+@keyframes bar4 {
+from, 50% {
+transform: translateX(-325px);
+}
+66.67%, to {
+transform: translateX(0);
+}
+}
+@keyframes bar5 {
+from {
+animation-timing-function: step-end;
+visibility: hidden;
+transform: translateX(-325px);
+}
+66.67% {
+visibility: visible;
+transform: translateX(-325px);
+}
+83.33%, to {
+transform: translateX(0);
+}
+}
+@keyframes bar6 {
+from {
+animation-timing-function: step-end;
+visibility: hidden;
+transform: translateX(-327.5px);
+}
+83.33% {
+visibility: visible;
+transform: translateX(-327.5px);
+}
+to {
+transform: translateX(-71px);
+}
+}
+@keyframes group1 {
+from {
+visibility: visible;
+}
+50%, to {
+visibility: hidden;
+}
+}
+@keyframes group2 {
+from {
+visibility: hidden;
+}
+50%, to {
+visibility: visible;
+}
+}
